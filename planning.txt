@@ -1,0 +1,124 @@
+Project plan — Zero-cost, hand-coded website
+
+Overview
+- Goal: Build a full website with zero hosting cost; hand-code HTML/CSS/JS; rely only on free tools and hosts.
+
+Quick choices (no-cost recommendations)
+- Editor: VS Code (free) + Live Server extension for local reloads.
+- Version control: Git + GitHub (free public/private repos).
+- Hosting (static): GitHub Pages or Cloudflare Pages (both free, easy). Alternatives: Netlify, Vercel (free tiers include serverless functions).
+- Styling: plain CSS, or Bootstrap/Bulma via CDN, or Tailwind via CDN for utility classes (no build step). Hand-coded CSS keeps learning value.
+- Interactivity: vanilla JS, or small libs like htmx, Alpine.js, or Stimulus (small, free) for progressive enhancement.
+- Forms/back-end: Netlify Forms, Google Forms, or serverless functions on Netlify/Vercel; for data use SQLite locally or Supabase free tier if you need a hosted DB.
+
+Recommended minimal stack (start here)
+- Static HTML5 pages + semantic structure.
+- CSS: one `styles/styles.css` (or include Bootstrap CDN for quick components).
+- JS: one `scripts/main.js` for interactivity; progressively enhance rather than relying on heavy frameworks.
+
+Folder structure (suggested)
+- /index.html
+- /about.html (etc.)
+- /styles/styles.css
+- /scripts/main.js
+- /assets/ (images, icons)
+- /README.md
+- /planning.txt
+
+Initial commands (setup)
+1. Initialize git locally:
+   git init
+   git add .
+   git commit -m "Initial commit"
+2. Create GitHub repo (via website or `gh` CLI) and push:
+   git branch -M main
+   git remote add origin <your-git-remote>
+   git push -u origin main
+
+Deploy (GitHub Pages - static)
+1. Push to GitHub.
+2. In repo settings -> Pages -> set branch to `main` (root) and save. Site will be live at username.github.io/repo
+
+Deploy (Cloudflare Pages)
+1. Connect your GitHub repo in Cloudflare Pages and pick build settings (no build for pure static).
+
+If you want forms or small dynamic features (still free)
+- Use Netlify Forms for static form handling; or
+- Use serverless functions on Netlify/Vercel for small APIs; or
+- Use Supabase free tier for database and auth (note: free usage limits).
+
+Minimal development tips
+- Start with a single `index.html` static page. Get content and layout right before adding JS.
+- Keep CSS modular: variables, utility classes, and a small reset/normalize.
+- Use semantic tags (header, nav, main, footer) and add basic meta tags for SEO.
+- Test locally with Live Server, then commit and push to deploy.
+
+Free packages and libs that are safe to use
+- htmx — small, lets you add server-driven interactions without heavy JS.
+- Alpine.js — reactive, tiny, good for sprinkles of interactivity.
+- Bootstrap or Bulma — quick responsive components via CDN.
+- Tailwind CSS (via CDN) — utility-first if you prefer that style (note: CDN version is limited vs full build).
+- Icon sets: Font Awesome free CDN, Heroicons (SVG).
+
+Next steps (practical)
+1. Choose whether purely static or need dynamic features.
+2. If static: scaffold `index.html`, `styles/styles.css`, `scripts/main.js` and push to GitHub for Pages.
+3. If dynamic: pick Netlify/Vercel or Supabase depending on needs.
+4. Iterate: accessibility, performance, and SEO.
+
+Notes
+- All recommended tools and hosts have free plans; read their docs for limits but you can run a simple site indefinitely for free.
+- Keep heavy dependencies out if you want hand-coded learning value and minimal complexity.
+
+If you want, I can scaffold the initial files (index.html, styles/styles.css, scripts/main.js) and a sample GitHub Pages workflow next.
+
+Package recommendations (exact choices and install/usage notes)
+
+1) No-build / CDN (zero npm)
+- htmx (CDN): https://unpkg.com/htmx.org — add <script src="https://unpkg.com/htmx.org"></script>
+- Alpine.js (CDN): https://unpkg.com/alpinejs@3 — add <script src="https://unpkg.com/alpinejs@3" defer></script>
+- Bootstrap CSS (CDN): https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css — use for quick components without build
+
+2) Vite + Vue 3 (recommended if you want components + small build)
+- Create: `npm create vite@latest my-site -- --template vue`
+- Install: `npm install`
+- Extra libs: `npm i vue-router pinia`
+- Dev/test: `npm i -D vitest`
+- Build/host output: `npm run build` (deploy `dist` to GitHub Pages/Cloudflare/Netlify)
+
+3) Svelte (ultra-light SPA)
+- Create: `npm create vite@latest my-site -- --template svelte`
+- Install: `npm install`
+
+4) React + Vite
+- Create: `npm create vite@latest my-site -- --template react`
+- Install routing/state: `npm i react-router-dom zustand` (or `@reduxjs/toolkit` for larger apps)
+
+5) CSS tooling options
+- Tailwind (recommended if you like utility CSS): `npm i -D tailwindcss postcss autoprefixer` then `npx tailwindcss init -p`
+- Bootstrap (quick components): `npm i bootstrap` or use CDN
+- Bulma: `npm i bulma`
+
+6) Forms / backend SDKs (zero-cost tiers)
+- Netlify Forms (no SDK; configure form attributes in HTML)
+- Formspree (free tier for form submissions)
+- Supabase (hosted Postgres, auth free tier): `npm i @supabase/supabase-js`
+- Serverless functions: use Netlify or Vercel functions for tiny APIs (no server cost for low usage)
+
+7) Dev tools (recommended installs)
+- pnpm (optional): `npm i -g pnpm` (faster installs)
+- ESLint + Prettier for linting/formatting: `npm i -D eslint prettier`
+- VS Code extensions: Volar (Vue), Svelte for VS Code, ESLint, Prettier, Tailwind CSS IntelliSense
+
+Concrete website ideas (pick one or combine)
+- Personal portfolio / developer site: projects, resume, contact form, blog-like posts.
+- Project landing page: showcase your main project, features, CTA, download or repo links.
+- Small web app: TODO app, notes app, habit tracker — good for learning CRUD and hosting serverless logic.
+- Blog / tutorial site: static content, Markdown-based, optionally use simple static generator or hand-code templates.
+- Photo gallery or portfolio for visual work with lazy-loading images.
+- Interactive resume: timeline, animated skill charts, downloadable PDF.
+- Documentation site for your project: sidebar navigation, search (client-side), code examples.
+- Mini e-commerce demo (no payments): product pages, cart stored in localStorage, static checkout simulation.
+- Learning playground: embed small interactive examples (e.g., JS sandboxes) demonstrating topics you care about.
+
+Which of these would you like added as scaffolds in the repo? I can create a no-build static starter, or scaffold a Vite+Vue or Svelte project next.
